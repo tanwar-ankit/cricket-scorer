@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f6;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+/* Header */
+
+header {
+    width: 100%;
+    padding: 20px 50px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-right: auto;
+}
+
+header p {
+    padding: 8px 16px;
+    background: #e8f8ee;
+    color: #16803c;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+header button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #1f7a4d;
+    cursor: pointer;
+    position: relative;
+}
+
+header button::before {
+    content: "↻";
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Match category cards */
+
+.cards {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.live-match-card,
+.upcoming-match-card,
+.completed-match-card {
+    min-height: 180px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    transition: 0.3s ease;
+}
+
+.live-match-card:hover,
+.upcoming-match-card:hover,
+.completed-match-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+.live-match-card {
+    border-top: 4px solid #e63946;
+}
+
+.upcoming-match-card {
+    border-top: 4px solid #f59e0b;
+}
+
+.completed-match-card {
+    border-top: 4px solid #2563eb;
+}
+
+.cards h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.live-match-card p,
+.live-match-card span {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.live-match-card span {
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px 25px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .cards {
+        width: 92%;
+        grid-template-columns: 1fr;
+        margin: 30px auto;
+    }
+
+    .live-match-card,
+    .upcoming-match-card,
+    .completed-match-card {
+        min-height: 150px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 450px) {
+
+    header {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    header p {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    header button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .cards {
+        width: 94%;
+        margin: 25px auto;
+        gap: 18px;
+    }
+
+    .live-match-card,
+    .upcoming-match-card,
+    .completed-match-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+}
