@@ -175,3 +175,212 @@ header button::before {
         border-radius: 14px;
     }
 }
+#live-match-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 15px;
+}
+
+
+/* =========================
+   MATCH CARD
+========================= */
+
+#live-match-card > div {
+    width: 100%;
+    min-height: 130px;
+
+    padding: 18px 22px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+
+    display: grid;
+
+    grid-template-columns: 45px 1fr 90px;
+    grid-template-rows: 1fr 1fr;
+
+    column-gap: 10px;
+    row-gap: 8px;
+
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   TEAM 1 NAME
+========================= */
+
+#live-match-card > div p:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: 1;
+
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+
+/* =========================
+   TEAM 1 LOGO
+========================= */
+
+#live-match-card > div img:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 38px;
+    height: 38px;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   TEAM 2 NAME
+========================= */
+
+#live-match-card > div p:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+
+/* =========================
+   TEAM 2 LOGO
+========================= */
+
+#live-match-card > div img:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 38px;
+    height: 38px;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   SCORE 1
+========================= */
+
+#live-match-card > div p:nth-of-type(3) {
+    grid-column: 3;
+    grid-row: 1;
+
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    text-align: right;
+
+    color: #111827;
+}
+
+
+/* =========================
+   OVERS 1
+========================= */
+
+#live-match-card > div p:nth-of-type(4) {
+    display: none;
+}
+
+
+/* =========================
+   SCORE 2
+========================= */
+
+#live-match-card > div p:nth-of-type(5) {
+    grid-column: 3;
+    grid-row: 2;
+
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    text-align: right;
+
+    color: #111827;
+}
+
+
+/* =========================
+   OVERS 2
+========================= */
+
+#live-match-card > div p:nth-of-type(6) {
+    display: none;
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+#live-match-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+#live-match-card::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    #live-match-card {
+        padding: 10px;
+        max-height: 450px;
+    }
+
+    #live-match-card > div {
+        min-height: 120px;
+
+        padding: 15px;
+
+        grid-template-columns: 40px 1fr 80px;
+    }
+
+    #live-match-card > div img {
+        width: 34px;
+        height: 34px;
+    }
+
+    #live-match-card > div p:nth-of-type(1),
+    #live-match-card > div p:nth-of-type(2) {
+        font-size: 14px;
+    }
+
+    #live-match-card > div p:nth-of-type(3),
+    #live-match-card > div p:nth-of-type(5) {
+        font-size: 16px;
+    }
+}

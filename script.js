@@ -10,37 +10,75 @@ async function cricket_scorer() {
         console.log(response.ok)
         console.log(response.status)
 
-        data.data.forEach((match)=> {
-            console.log(match.matchStarted)
-            console.log(match.matchEnded)
-            console.log(match.teams)
-          
-        if(match.matchStarted==true && match.matchEnded==false){
-            console.log("Live")
-            match.teamInfo.forEach((team) =>{
-                console.log(team.name)
-                console.log(team.shortname)
-                console.log(team.img)
-            })
-            match.score.forEach((scoreItem) => {
-            console.log(scoreItem.r)
-            console.log(scoreItem.w)
-            console.log(scoreItem.o)
-        });
-        let team_name_1 = document.getElementById("team-name-1")
-        team_name_1.textContent = team.name
-        
-            
-        }
-        else if(match.matchStarted == false){
-            console.log("Upcoming")
-        }
-        else if(match.matchEnded == true){
-            console.log("Completed")
-        }
+        data.data.forEach((match) => {
 
-            
-        });
+            if (match.matchStarted == true && match.matchEnded == false) {
+                console.log("Live")
+                let live_match_card = document.getElementById("live-match-card")
+                let new_match = document.createElement("div")
+                match.teamInfo.forEach((team, index) => {
+
+                    if (index === 0) {
+
+
+                        let team1 = document.createElement("p")
+                        team1.textContent = team.name
+                        new_match.appendChild(team1)
+
+                        let image1 = document.createElement("img")
+                        image1.src = team.img
+                        new_match.appendChild(image1)
+
+
+                    }
+
+                    else if (index === 1) {
+
+
+                        let team2 = document.createElement("p")
+                        team2.textContent = team.name
+                        new_match.appendChild(team2)
+
+                        let image2 = document.createElement("img")
+                        image2.src = team.img
+                        new_match.appendChild(image2)
+
+                    }
+
+                })
+                match.score.forEach((scoreItem) => {
+
+                        let matchingTeam = match.teamInfo.find(team =>
+                            scoreItem.inning.includes(team.name)
+                        )
+
+                        if (matchingTeam) {
+
+                            let run = document.createElement("p")
+                            run.textContent = scoreItem.r + "/" + scoreItem.w
+                            new_match.appendChild(run)
+
+                            let overs = document.createElement("p")
+                            overs.textContent = scoreItem.o
+                            new_match.appendChild(overs)
+
+                        }
+
+                    });
+                    live_match_card.appendChild(new_match)
+
+
+
+                }
+            else if (match.matchStarted == false) {
+                    console.log("Upcoming")
+                }
+                else if (match.matchEnded == true) {
+                    console.log("Completed")
+                }
+
+
+            });
         // console.log(data.data[0].date)
         // console.log(data.data[0].teams)
         // console.log(data.data[0].matchType)
@@ -52,8 +90,8 @@ async function cricket_scorer() {
         // console.log(data.data[0].teamInfo[1].name)
         // console.log(data.data[0].teamInfo[1].shortname)
         // console.log(data.data[0].teamInfo[1].img)
-       
-       
+
+
 
     }
     catch (error) {
